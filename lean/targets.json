@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-115626-F9C5-LayPowerInventoryCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f464a9c3493abff8f04ebd6f98aedaeac757343acb64ce343294dbaac8d8a2f4",
+      "source": {
+        "revision": "e2486b2f7a081c458976de060418898879f2d1a8",
+        "path": "README.md",
+        "sha256": "2507c07f8bef15e089b88edd80d2fe33ff5a20e4c669569c1ee4aa14cecb497d",
+        "authors": [
+          "Damon Lay"
+        ],
+        "locator": "Damon Lay, OEIS A362372, revision forty two, lines five through nine, inventory rule and final question in the comments.",
+        "prior_credit": "Damon Lay raised the question in his original entry. Michael S. Branicky contributed a program and extended the table."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every positive integer $k$ occur at some index $n\\ge0$ in Damon Lay’s sequence that counts powers of successive bases and restarts without writing a zero?",
+          "title": "Does every positive integer occur in Damon Lay’s inventory of powers",
+          "value": "The question asks for at least one occurrence of each positive integer. It allows repeated values and places no bound on the first occurrence."
+        },
+        "zh": {
+          "statement": "Damon Lay 的数列依次统计各个底数的幂，计数为零时略过零并重新开始。是否对每个正整数 $k$ 都存在下标 $n\\ge0$ 使得 $a(n)=k$？",
+          "title": "Damon Lay 的幂计数数列能否取遍所有正整数",
+          "value": "问题只要求每个正整数至少出现一次，允许重复，也没有限定首次出现的位置。"
+        }
+      }
+    }
+  }
 }
