@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single one is the entire initial history; there are no earlier terms or an initial zero to count.",
+      "clause": "seed",
+      "conclusion": "The seed is an output at index zero and can witness the occurrence of the value one immediately.",
+      "definitions": "The initial history is exactly the singleton list containing one; its first requested base is the natural number one.",
+      "dependencies": "The seed uses only a finite list of natural numbers and ordinary zero-based recursive indexing.",
+      "hypotheses": "The publisher's first written term is present before any count, as encoded by the fixed initial pair.",
+      "nonvacuity": "The explicit initial state is inhabited and gives the source entry one at index zero in both readings.",
+      "quantifiers": "The run uses one prescribed seed and starts at time zero, with no universal quantifier over initial lists.",
+      "scope_and_credit": "The singleton initial value is fixed by Damon Lay's defining line five, also shown in the first displayed row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One qualifies for base one; one never qualifies for base two. Zero exponent would break this distinction.",
+      "clause": "power",
+      "conclusion": "An entry is eligible exactly when one such exponent exists, independently of how many choices exist.",
+      "definitions": "The property is equality to the base raised to e. Exponent one includes the base itself.",
+      "dependencies": "Natural exponentiation and the ordinary order on naturals give the source notion of a positive integral power.",
+      "hypotheses": "Every requested base is positive, since the run starts at one and takes successors or restarts.",
+      "nonvacuity": "For base two the value four qualifies with exponent two, while the value three fails.",
+      "quantifiers": "Quantify existentially over a positive natural exponent for each definite pair of base and prior value.",
+      "scope_and_credit": "The examples two, four and eight and the separate first count at one in line five pin the interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair of ones contributes two at base one, but it contributes zero at base two.",
+      "clause": "count",
+      "conclusion": "The result is the number of matching positions. Multiple exponent witnesses contribute only one per position.",
+      "definitions": "List.countP applies the single Boolean decision of the positive-power predicate to each entry.",
+      "dependencies": "The generic Lean counting and filtering lemma justifies counting position multiplicity for the specialized predicate.",
+      "hypotheses": "The relevant list is the currently written prefix, including the most recently appended value.",
+      "nonvacuity": "The initial singleton has one match at base one and no match at any base above one.",
+      "quantifiers": "The rule tests each existing position separately, so repeated occurrences at different indices all count.",
+      "scope_and_credit": "Lay defines the count in line five; the Lean counting identity supplies its representation without altering the rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial base one, c equals one. The list now has two ones with next base two.",
+      "clause": "next",
+      "conclusion": "The next count sees the entire extended list, in particular the newly appended c if it qualifies.",
+      "definitions": "The branch appends c as one entry at the end and sets the new base to the successor of b.",
+      "dependencies": "The step uses only list append, successor addition and the natural-number count already audited.",
+      "hypotheses": "The alternative branch is reached precisely when the natural number c differs from zero, hence c is positive.",
+      "nonvacuity": "The first step independently realizes the positive branch and agrees with the second source term.",
+      "quantifiers": "At each positive step exactly one deterministic append is made for the current base and prefix.",
+      "scope_and_credit": "Line five advances to the next base after recording a positive count; Branicky's increment shows the same rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "After the two initial ones the count at base two is zero. The restart appends two as the third term.",
+      "clause": "restart",
+      "conclusion": "The merged operation appends exactly that positive base-one count and leaves base two as the next query.",
+      "definitions": "The branch contains no zero append. It first resets the base to one and counts with the same history.",
+      "dependencies": "This uses seed preservation and the fact that powers of one are exactly ones for positive exponents.",
+      "hypotheses": "The invariant that the seed one remains present makes the recomputed base-one count strictly positive.",
+      "nonvacuity": "The first failed base-two count exercises the branch in the original small example, with no zero output.",
+      "quantifiers": "Every reachable zero-count state invokes the restart, regardless of the preceding base or prefix length.",
+      "scope_and_credit": "The zero-handling wording in line five specifies this behavior; the code at line 36 also resets without updating.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first reset finds two earlier copies of one, producing exactly the source value two.",
+      "clause": "again",
+      "conclusion": "The next written term is the total number of ones already present, and the following base is two.",
+      "definitions": "Counting powers of one is ordinary counting of entries equal to one on the unchanged prefix.",
+      "dependencies": "The fact that every positive power of one is one and finite-list counting justify the base-one recomputation.",
+      "hypotheses": "The prefix contains the fixed seed; this guarantees that the first query after each reset can write a term.",
+      "nonvacuity": "A prefix with its single seed already gives a nonzero first-base count. The actual second pass gives two.",
+      "quantifiers": "At every reset the recomputation uses all previous positions, rather than only those in the last pass.",
+      "scope_and_credit": "The words about starting again with the powers of one in line five determine the reset base and the next count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value one is included and occurs at the seed. The value zero is outside the quantified range.",
+      "clause": "positive",
+      "conclusion": "Every positive k must occur at least once somewhere in the unique run, including any value repeated many times.",
+      "definitions": "Positive integers are represented as nonzero naturals. Prefix membership supplies the occurrence predicate.",
+      "dependencies": "The domain uses natural order and the recurrence already specified, with no appeal to unrelated sequences.",
+      "hypotheses": "The positivity premise belongs to the requested value k. It imposes no bound on n and excludes zero only.",
+      "nonvacuity": "The seed witnesses one and the first restart witnesses two, so the quantified coverage has genuine cases.",
+      "quantifiers": "The target quantifies over every positive natural k. Nothing is assumed about k beyond positivity.",
+      "scope_and_credit": "The question in line nine states all positive integers. Damon Lay's original revision gives the same coverage conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed is witnessed already at stage zero, and two belongs to stage two. The temporary absence of 176 is only finite.",
+      "clause": "occurs",
+      "conclusion": "The proposition demands an actual finite occurrence for every positive k. Its negation would exhibit a positive missing value.",
+      "definitions": "The recursive history has one more entry than n at stage n. Belonging to that list means equality to an entry at an index at most n.",
+      "dependencies": "Natural recursion, list append and List membership provide the required finite occurrence model.",
+      "hypotheses": "Every append preserves all earlier entries and their indices, so prefix membership and eventual occurrence agree both ways.",
+      "nonvacuity": "The prefix-length invariant and the explicit first two appends were independently checked in Lean.",
+      "quantifiers": "For each k the existential index may depend on k; the statement supplies neither a uniform bound nor infinitely many witnesses.",
+      "scope_and_credit": "Line nine asks for appearance in the sequence, without requiring prescribed indices, uniqueness or repeated appearance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e4be424664f586520d6d035d7dd5900c178825e1f2258216be2e42ae4ffbf24",
+  "repository": "lean4human/L4H-20261226-115626-F9C5-LayPowerInventoryCoverage",
+  "reviewer_operation": "site-review--kVhcDtGYO04t1EBAWjfQYt12rid56tL-gHuOa8Z1Lk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source defines one process with its singleton seed, a positive-power test, multiplicity by position, base advancement and a restart that appends nothing at zero. The seed always persists and forces a positive count on the immediate reset, so compressing that reset preserves exactly the sequence of written terms. The prefix has one more entry than the stage number. This makes Lean prefix membership equivalent to eventual appearance at the source indices. Thus the final universal positivity and existential occurrence quantify exactly the original question. Independent Lean proofs check the initial outputs, persistence and nonempty restart.",
+  "source_digest": "2507c07f8bef15e089b88edd80d2fe33ff5a20e4c669569c1ee4aa14cecb497d",
+  "target_id": "proposition"
+}
