@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f464a9c3493abff8f04ebd6f98aedaeac757343acb64ce343294dbaac8d8a2f4",
-      "source": {
-        "revision": "e2486b2f7a081c458976de060418898879f2d1a8",
-        "path": "README.md",
-        "sha256": "2507c07f8bef15e089b88edd80d2fe33ff5a20e4c669569c1ee4aa14cecb497d",
-        "authors": [
-          "Damon Lay"
-        ],
-        "locator": "Damon Lay, OEIS A362372, revision forty two, lines five through nine, inventory rule and final question in the comments.",
-        "prior_credit": "Damon Lay raised the question in his original entry. Michael S. Branicky contributed a program and extended the table."
-      },
       "reading": {
         "en": {
           "statement": "Does every positive integer $k$ occur at some index $n\\ge0$ in Damon Lay’s sequence that counts powers of successive bases and restarts without writing a zero?",
@@ -35,7 +23,43 @@
           "title": "Damon Lay 的幂计数数列能否取遍所有正整数",
           "value": "问题只要求每个正整数至少出现一次，允许重复，也没有限定首次出现的位置。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The seed has index zero. Exponent one is allowed and zero is excluded. Count positions even when values coincide. There is no requirement of uniqueness or of infinitely many occurrences.",
+        "correspondence": {
+          "conclusion": "Every positive integer belongs to some generated prefix.",
+          "correspondence": "The state after each append contains the full list and the next base. The seed persists, so a restart at one always appends a positive count. Membership in some prefix is equivalent to occurrence at some index.",
+          "definitions": "Use a list of natural numbers and a positive base. Count each position once if its value is a positive power of the current base. The zero branch restarts with the same list, appends the count at one and sets the next base to two.",
+          "hypotheses": "Begin with $a(0)=1$ and base $b=1$. For the entire list $x_0,\\ldots,x_n$ already written, count the indices $i$ such that $x_i=b^e$ for some integer $e\\ge1$. Each position counts once, including each occurrence of $1$ when $b=1$. If the count is positive, append it and move to $b+1$. If it is zero, append nothing and restart at base $1$ with the list unchanged. Each new entry is available at the very next count.",
+          "reviewer": "site-review--kVhcDtGYO04t1EBAWjfQYt12rid56tL-gHuOa8Z1Lk",
+          "scope": "The seed has index zero. Exponent one is allowed and zero is excluded. Count positions even when values coincide. There is no requirement of uniqueness or of infinitely many occurrences.",
+          "source_statement": "Does every positive integer $k$ occur at some index $n\\ge0$ in Damon Lay’s sequence that counts powers of successive bases and restarts without writing a zero?"
+        },
+        "dependencies": "Natural powers, counting entries of finite lists and recursion on the number of appended terms.",
+        "domains": "Use a list of natural numbers and a positive base. Count each position once if its value is a positive power of the current base. The zero branch restarts with the same list, appends the count at one and sets the next base to two.",
+        "evidence": {
+          "audit_sha256": "da13fd39fdc0e47d0cd522bb00c9b892027d62f79ba6e61f660c69397c971f1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e4be424664f586520d6d035d7dd5900c178825e1f2258216be2e42ae4ffbf24"
+        },
+        "nonvacuity": "The list initially contains one. The first count gives another one. The first failed count at base two then leads to a count of two at base one.",
+        "preparer": "site-publication-e2486b2f7a081c458976de060418898879f2d1a8",
+        "reviewer": "site-review--kVhcDtGYO04t1EBAWjfQYt12rid56tL-gHuOa8Z1Lk",
+        "source_sha256": "2507c07f8bef15e089b88edd80d2fe33ff5a20e4c669569c1ee4aa14cecb497d",
+        "target_digest": "f464a9c3493abff8f04ebd6f98aedaeac757343acb64ce343294dbaac8d8a2f4"
+      },
+      "source": {
+        "authors": [
+          "Damon Lay"
+        ],
+        "locator": "Damon Lay, OEIS A362372, revision forty two, lines five through nine, inventory rule and final question in the comments.",
+        "path": "README.md",
+        "prior_credit": "Damon Lay raised the question in his original entry. Michael S. Branicky contributed a program and extended the table.",
+        "revision": "e2486b2f7a081c458976de060418898879f2d1a8",
+        "sha256": "2507c07f8bef15e089b88edd80d2fe33ff5a20e4c669569c1ee4aa14cecb497d"
+      },
+      "state": "ready",
+      "target_digest": "f464a9c3493abff8f04ebd6f98aedaeac757343acb64ce343294dbaac8d8a2f4"
     }
   }
 }
