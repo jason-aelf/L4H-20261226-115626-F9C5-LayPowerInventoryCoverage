@@ -1,0 +1,3 @@
+reference_rows_verified 10001
+length 10000000 least_missing 11856 first_176 11113 restarts 2786 peak_base 11856
+last_new_index_below_least_missing 8484690 term 5502
